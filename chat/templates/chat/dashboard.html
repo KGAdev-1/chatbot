@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <title>ChatBot Dashboard</title>
+    <link rel="icon" href="{% static 'chat/chaticon.png' %}" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min"></script>  <!-- Plotly library -->
+</head>
+<body>
+    <h1>ChatBot Performance Dashboard</h1>
+
+    <!-- Plotly Graph for Message Frequency -->
+    <div id="message-count-chart"></div>
+    <script>
+        // Parse the JSON data passed from Django
+        var figMessages = JSON.parse('{{ fig_messages_json|escapejs }}');
+        Plotly.newPlot('message-count-chart', figMessages.data, figMessages.layout);
+    </script>
+
+    <!-- Plotly Graph for Response Time -->
+    <div id="response-time-chart"></div>
+    <script>
+        // Parse the JSON data passed from Django
+        var figResponseTime = JSON.parse('{{ fig_response_time_json|escapejs }}');
+        Plotly.newPlot('response-time-chart', figResponseTime.data, figResponseTime.layout);
+    </script>
+</body>
+</html>
